@@ -37,7 +37,7 @@ const options = {
 
 // Register `hexo neodb`
 hexo.extend.console.register('neodb', 'Generate pages from neodb', options, function (args) {
-    console.log('test')
+    console.log('Register `hexo neodb`')
     init_from_console = true
 
     if (!this.config.neodb) {
