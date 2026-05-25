@@ -11,6 +11,7 @@
     "hexo-fs": "4.1.1",
     "hexo-i18n": "1.0.0",
     "hexo-log": "3.2.0",
+    "https-proxy-agent": "^7.0.5",
     "path": "^0.12.7",
     "urllib": "^3.5.0"
   },

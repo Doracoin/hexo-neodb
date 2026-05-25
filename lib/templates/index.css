@@ -1,80 +1,328 @@
-
-.hexo-neodb-tabs {
-    margin-bottom: 15px;
-    margin-top: 15px;
+neodb-shelf,
+.neodb-shelf *,
+.neodb-shelf *::before,
+.neodb-shelf *::after {
+  box-sizing: border-box;
 }
 
-.hexo-neodb-tab {
-    padding: 5px;
-    text-decoration: none !important;
+.neodb-shelf {
+  --neodb-ratio: 257 / 364;
+  --neodb-t: 0.133333334s;
+  --neodb-min-card-width: 180px;
+  --neodb-radius: 0.5rem;
+  --neodb-border-size: 0.25rem;
 }
 
-.hexo-neodb-tab-active {
-    background: #657b83;
-    color: #fff !important;
+.neodb-shelf .neodb-quote {
+  text-align: center;
+  margin: 1.5rem 0 2rem;
+  opacity: 0.7;
 }
 
-.hexo-neodb-item {
-    position: relative;
-    clear: both;
-    min-height: 170px;
-    padding: 10px 0;
-    border-bottom: 1px #ddd solid;
+.neodb-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.neodb-tab {
+  font-family: Troubleside, Arial, sans-serif;
+  padding: 0.45rem 1rem;
+  border: 2px solid transparent;
+  border-radius: var(--neodb-radius);
+  background: color-mix(in srgb, var(--neodb-accent, #ffd60a) 8%, transparent);
+  color: inherit;
+  cursor: pointer;
+  font-size: clamp(0.8rem, 0.75rem + 0.3vw, 0.95rem);
+  transition: all var(--neodb-t) ease;
+  opacity: 0.6;
+}
+
+.neodb-tab:hover {
+  opacity: 0.85;
+  background: color-mix(in srgb, var(--neodb-accent, #ffd60a) 15%, transparent);
+}
+
+.neodb-tab-active {
+  opacity: 1;
+  border-color: var(--neodb-accent, #ffd60a);
+  background: color-mix(in srgb, var(--neodb-accent, #ffd60a) 12%, transparent);
+}
+
+.neodb-tab .neodb-tab-count {
+  opacity: 0.6;
+  font-size: 0.85em;
+}
+
+@layer neodb-animations {
+  @keyframes neodb-shrink-top {
+    0% {
+      --neodb-item-scale: 0.5;
+      --neodb-item-angle: -60deg;
+      transform-origin: top;
+    }
+  }
+
+  @keyframes neodb-shrink-bottom {
+    0% {
+      --neodb-item-scale: 0.5;
+      --neodb-item-angle: 60deg;
+      transform-origin: bottom;
+    }
+  }
+}
+
+@property --neodb-item-scale {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --neodb-item-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.neodb-grid {
+  position: relative;
+  perspective: 4000px;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(var(--neodb-min-card-width), 1fr));
+}
+
+.neodb-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.neodb-card {
+  --neodb-deg: 0.8deg;
+  --neodb-y: 0;
+  --neodb-shadow-dist: var(--neodb-border-size);
+  border: var(--neodb-border-size) solid var(--neodb-card-color, #666060);
+  border-radius: var(--neodb-radius);
+  background-color: var(--neodb-card-color, #666060);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--neodb-card-color, #666060) 70%, transparent) 1px,
+    transparent 0px
+  );
+  background-repeat: repeat;
+  background-size: 7px 7px;
+  background-position: center;
+  box-shadow:
+    1px 1px var(--neodb-surface, canvas),
+    var(--neodb-shadow-dist) var(--neodb-shadow-dist) color-mix(in srgb, var(--neodb-card-color, #666060) 50%, transparent);
+  opacity: min(var(--neodb-item-scale, 1), 0.85);
+  transform:
+    rotate(var(--neodb-deg))
+    translateY(var(--neodb-y))
+    scale(var(--neodb-item-scale, 1))
+    rotateX(var(--neodb-item-angle, 0deg));
+  transition: all var(--neodb-t) ease-in-out;
+  will-change: transform;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  position: relative;
+}
+
+.neodb-card:hover {
+  --neodb-deg: 0 !important;
+  --neodb-y: -1.25ch;
+  --neodb-shadow-dist: calc(var(--neodb-border-size) * 2);
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  .neodb-card {
+    animation: neodb-shrink-top both ease-in-out,
+               neodb-shrink-bottom both ease-in-out reverse;
+    animation-timeline: view(block);
+    animation-range: entry, exit;
+  }
+}
+
+.neodb-card figure {
+  margin: 0;
+}
+
+.neodb-card figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--neodb-ratio);
+  object-fit: cover;
+  border-radius: calc(var(--neodb-radius) - var(--neodb-border-size));
+  display: block;
+}
+
+.neodb-card figure figcaption {
+  font-family: Troubleside, Arial, sans-serif;
+  margin: 0.75ch;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+.neodb-rating-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #ffd60a;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--neodb-t) ease;
+}
+
+.neodb-card:hover .neodb-rating-badge {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .neodb-rating-badge {
+    opacity: 1;
+  }
+}
+
+.neodb-card-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--neodb-radius) - var(--neodb-border-size));
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.75rem;
+  opacity: 0;
+  transition: opacity var(--neodb-t) ease-in-out;
+  pointer-events: none;
+  color: #fff;
+}
+
+.neodb-card:hover .neodb-card-overlay {
+  opacity: 1;
+}
+
+.neodb-overlay-date {
+  font-size: 0.65rem;
+  opacity: 0.6;
+  margin-bottom: 0.15rem;
+}
+
+.neodb-overlay-meta {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 0.15rem;
+}
+
+.neodb-overlay-rating {
+  font-size: 0.75rem;
+  color: #ffd60a;
+  margin-top: 0.2rem;
+}
+
+.neodb-overlay-comment {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: #e8e0d0;
+  margin-top: 0.35rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.5rem;
+  border-left: 2px solid var(--neodb-accent, #ffd60a);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0 0.2rem 0.2rem 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.neodb-comment-prefix {
+  opacity: 0.7;
+  margin-right: 0.15rem;
+}
+
+@media (hover: none) {
+  .neodb-card-overlay {
+    opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.35) 50%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+  }
 }
 
 @media screen and (max-width: 600px) {
-    .hexo-neodb-item {
-        width: 100%;
-    }
-}
+  .neodb-shelf {
+    --neodb-min-card-width: 140px;
+  }
 
-.hexo-neodb-picture {
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 100px;
-}
+  .neodb-grid {
+    gap: 1rem;
+  }
 
-.hexo-neodb-info {
-    padding-left: 120px;
-}
-
-.hexo-neodb-meta {
-    overflow: hidden;
-    display: -webkit-box;
-    font-size: 12px;
-    line-height: 16px;
-    padding-right: 10px;
-    margin-top: 5px;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4
-}
-
-.hexo-neodb-rating {
-    overflow: hidden;
-    display: -webkit-box;
-    font-size: 12px;
-    padding-right: 10px;
-    margin-top: 8px;
-}
-
-.hexo-neodb-comments {
-    font-size: 12px;
-}
-
-.hexo-neodb-pagination {
-    margin-top: 15px;
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.hexo-neodb-button {
-    padding: 5px;
-    text-decoration: none !important;
-}
-
-.hexo-neodb-button:hover {
-    background: #657b83;
-    color: #fff !important;
+  .neodb-card-overlay {
     opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.35) 50%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+  }
+}
+
+.neodb-card:nth-child(2n) {
+  --neodb-deg: -0.8deg;
+}
+
+.neodb-card:nth-child(2n + 1) {
+  --neodb-deg: -0.6deg;
+}
+
+.neodb-card:nth-child(3n) {
+  --neodb-deg: 0.6deg;
+}
+
+.neodb-card:nth-child(4n + 2) {
+  --neodb-deg: -0.75deg;
+}
+
+.neodb-card:nth-child(5n) {
+  --neodb-deg: 0.25deg;
+}
+
+.neodb-card:nth-child(6n + 3) {
+  --neodb-deg: -0.3deg;
+}
+
+.neodb-card:nth-child(7n) {
+  --neodb-deg: 0.9deg;
 }
