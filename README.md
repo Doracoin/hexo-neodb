@@ -2,11 +2,15 @@
 
 一个在 [Hexo](https://hexo.io) 页面中嵌入 neodb 个人主页的小插件.
 
-![](https://badge.fury.io/js/hexo-neodb.svg)  
-![](https://img.shields.io/npm/dt/hexo-neodb.svg)  
+从 https://github.com/lesslsmore/hexo-neodb Fork 而来, 更改了页面样式，并修复了代理配置不生效的 bug.
+
+![](preview/01.jpg)
+
+![](https://badge.fury.io/js/hexo-neodb-fixed.svg)  
+![](https://img.shields.io/npm/dt/hexo-neodb-fixed.svg)  
 ![](https://img.shields.io/github/license/lesslsmore/hexo-neodb.svg)
 
-![](https://nodei.co/npm/hexo-neodb.png)
+![](https://nodei.co/npm/hexo-neodb-fixed.png)
 
 ## 原理
 

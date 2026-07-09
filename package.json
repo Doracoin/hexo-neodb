@@ -1,6 +1,6 @@
 {
   "name": "hexo-neodb-fixed",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Generate neodb pages of books, movies, tvs, musics and games for Hexo.",
   "main": "index",
   "scripts": {},
